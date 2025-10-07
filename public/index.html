@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Wellness Survey</title>
+<link rel="stylesheet" href="/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Sidebar for admin tools -->
+  <aside class="sidebar">
+    <h2>Admin Tools</h2>
+    <button id="loadInsights">Load Insights</button>
+    <a href="/api/export" id="downloadCsv">Download CSV</a>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main-content">
+    <h1>Campus Wellness Survey</h1>
+
+    <div class="card" id="survey-card">
+      <form id="survey">
+        <!-- Step 1 -->
+        <div class="step active" data-step="1">
+          <h2>Step 1: Overall Wellbeing</h2>
+          <label class="slider-label">
+            Score: <span id="scoreLabel">5</span>
+            <input type="range" id="wellbeing" name="wellbeing" min="0" max="10" value="5">
+          </label>
+          <button type="button" class="next-btn">Next</button>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step" data-step="2">
+          <h2>Step 2: Main Concerns</h2>
+          <div class="checkbox-grid">
+            <label><input type="checkbox" name="concern" value="stress"> Stress</label>
+            <label><input type="checkbox" name="concern" value="sleep"> Poor Sleep</label>
+            <label><input type="checkbox" name="concern" value="mental_health"> Mental Health</label>
+            <label><input type="checkbox" name="concern" value="academic"> Academic Pressure</label>
+            <label><input type="checkbox" name="concern" value="financial"> Financial</label>
+            <label><input type="checkbox" name="concern" value="physical_health"> Physical Health</label>
+            <label><input type="checkbox" name="concern" value="social"> Social / Relationships</label>
+          </div>
+          <div class="step-nav">
+            <button type="button" class="prev-btn">Back</button>
+            <button type="button" class="next-btn">Next</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step" data-step="3">
+          <h2>Step 3: Optional Info</h2>
+          <label>Campus Area
+            <select id="campus_area">
+              <option value="">-- choose --</option>
+              <option>Library</option>
+              <option>Hostel</option>
+              <option>Cafeteria</option>
+              <option>Lab / Classroom</option>
+              <option>Gym</option>
+            </select>
+          </label>
+
+          <label>Year Level
+            <select id="year_level">
+              <option value="">-- choose --</option>
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4+</option>
+            </select>
+          </label>
+
+          <label>Additional Comments (optional)
+            <textarea id="free_text" rows="4" placeholder="Your thoughts..."></textarea>
+          </label>
+
+          <div class="step-nav">
+            <button type="button" class="prev-btn">Back</button>
+            <button type="submit" class="submit-btn">Submit</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Thanks Section -->
+    <section id="thanks" class="hidden card">
+      <h2>Thanks — your feedback is submitted ✅</h2>
+      <button id="anotherFeedback">Submit Another Feedback</button>
+    </section>
+
+    <!-- Insights Section -->
+    <section id="insights" class="hidden card">
+      <h2>📊 Insights</h2>
+
+      <h3>Average Wellbeing by Week</h3>
+      <canvas id="weeklyChart"></canvas>
+
+      <h3>Wellbeing Score Distribution</h3>
+      <canvas id="distChart"></canvas>
+
+      <h3>Top Concerns</h3>
+      <canvas id="concernChart"></canvas>
+
+      <h3>Free-text Sentiment</h3>
+      <canvas id="sentimentChart"></canvas>
+    </section>
+
+  </main>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
